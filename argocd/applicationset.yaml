@@ -1,0 +1,33 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: togglemaster
+  namespace: argocd
+spec:
+  generators:
+    - list:
+        elements:
+          - { name: auth-service,       ns: auth }
+          - { name: flag-service,       ns: flags }
+          - { name: targeting-service,  ns: targeting }
+          - { name: evaluation-service, ns: evaluation }
+          - { name: analytics-service,  ns: analytics }
+  template:
+    metadata:
+      name: "{{name}}"
+    spec:
+      project: default
+      source:
+        # Repositório GitOps (precisa ser público, ou configure credencial no ArgoCD)
+        repoURL: https://github.com/zxcvdav/togglemaster-gitops.git
+        targetRevision: main
+        path: "apps/{{name}}"
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: "{{ns}}"
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+          - CreateNamespace=true

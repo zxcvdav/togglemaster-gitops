@@ -17,7 +17,7 @@ spec:
       containers:
         - name: analytics-service
           # A tag abaixo é reescrita automaticamente pelo pipeline de CI
-          image: 553554359726.dkr.ecr.us-east-1.amazonaws.com/analytics-service:v1.0.0-adcdcab
+          image: 553554359726.dkr.ecr.us-east-1.amazonaws.com/analytics-service:v1.0.0-6fddd7b
           ports:
             - containerPort: 8005
           envFrom:
